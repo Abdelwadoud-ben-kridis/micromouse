@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Micromouse, a maze-solving robot by Abdelwadoud Ben Kridis</title>
+<meta name="description" content="Take apart Micromouse, a maze-solving robot designed by Abdelwadoud Ben Kridis in Tunisia, one part at a time.">
+<meta property="og:title" content="Micromouse, a maze-solving robot">
+<meta property="og:description" content="Take it apart, watch it see, and let it solve a maze. Designed by Abdelwadoud Ben Kridis in Tunisia.">
+<meta name="theme-color" content="#0a0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a09'/%3E%3Cpath d='M6 26V6h20v20H12V12h8v8' fill='none' stroke='%2350b87a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/national-park-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>
+/* 3D only when the visitor allows motion and the browser has WebGL 2. Otherwise the page stays as text and stills.
+   Add ?still to the address to see that version on purpose. */
+(function () {
+  var ok = false;
+  try { ok = !/[?&]still\b/.test(location.search) && !matchMedia('(prefers-reduced-motion: reduce)').matches && !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+  document.documentElement.className = ok ? 'live' : 'still';
+})();
+</script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#power">Skip the 3D sections</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-pin">
+      <h1>Micromouse</h1>
+      <div class="hero-view" data-view="hero" aria-hidden="true"></div>
+      <figure class="plate hero-plate">
+        <img loading="lazy" src="assets/exterior_front.webp" width="1536" height="1024" alt="Render of the finished robot seen from the front: an angular matte black body, a power switch on top, purple distance sensors behind small windows, and a green circuit board showing through the opening in the lid.">
+        <figcaption>Render, seen from the front</figcaption>
+      </figure>
+      <div class="hero-foot" data-view="heroText">
+        <p class="lede">A robot that finds its own way through a maze, small enough to spin around inside a single cell.</p>
+        <p class="by">Designed by <strong>Abdelwadoud Ben Kridis</strong> in Tunisia. It is not built yet, so every picture here is a render.</p>
+        <div class="load" role="progressbar" aria-label="Loading the 3D model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="load-line"><i></i></span>
+          <span class="load-text">Loading the 3D model, <b>0</b>%</span>
+        </div>
+        <a class="go" href="#teardown">Take it apart</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="teardown" id="teardown" data-time="0,11.4" aria-labelledby="teardown-title">
+    <div class="stage">
+      <svg class="leaders" aria-hidden="true"><path class="leader"/><circle class="tip" r="4"/><g class="overview-lines"></g></svg>
+      <div class="stage-view" data-view="stage" aria-hidden="true"></div>
+      <div class="panels">
+        <div class="quiet" data-view="stageText" aria-hidden="true"></div>
+        <header class="panel" data-step="0">
+          <h2 id="teardown-title">Taking it apart</h2>
+          <p class="only-live">Scroll, and the robot opens up in eight steps. Scroll back, and it goes together again.</p>
+          <p class="only-still">Eight steps, in the order the parts come off.</p>
+        </header>
+        <ol class="steps">
+          <li class="panel" data-step="1">
+            <h3>Hatch <span class="balloon" aria-hidden="true">1</span></h3>
+            <p>A small door at the back. The battery sits right behind it.</p>
+            <p class="spec">3D printed in matte black PLA, a common printing plastic</p>
+            <figure class="plate"><img loading="lazy" src="assets/exterior_rear.webp" width="1536" height="1024" alt="Render of the robot from behind. The rear hatch is a flat rectangular door covered in rows of six-sided holes."><figcaption>Render, seen from behind</figcaption></figure>
+          </li>
+          <li class="panel" data-step="2">
+            <h3>Lid <span class="balloon" aria-hidden="true">2</span></h3>
+            <p>The top half of the body. Six screws come out from below, then it lifts off with the power switch. The six-sided holes are vents.</p>
+            <p class="spec">Whole robot: 95.2 × 120.2 × 44.4 mm</p>
+          </li>
+          <li class="panel" data-step="3" style="--part:var(--green)">
+            <h3>Circuit board <span class="balloon" aria-hidden="true">3</span></h3>
+            <p>A PCB, or printed circuit board: a flat plate with copper tracks that link the electronics. The silver box in the middle is the brain, a small computer called the ESP32.</p>
+            <p class="spec">62 × 88 mm, 1.6 mm thick, 2 layers</p>
+            <figure class="plate"><img loading="lazy" src="assets/exterior_top.webp" width="910" height="1050" alt="Render of the robot from above. The lid frames a green circuit board carrying a red motor driver, a blue motion sensor and the ESP32 with its silver cover."><figcaption>Render, seen from above</figcaption></figure>
+          </li>
+          <li class="panel" data-step="4" style="--part:var(--copper)">
+            <h3>Cables <span class="balloon" aria-hidden="true">4</span></h3>
+            <p>Forty-five wires, held by zip ties. Every plug fits only one way, so none can go in backwards. The small green board turns battery power into a steady 5.0 V.</p>
+            <p class="spec">JST-XH plugs, 9 zip-tie points</p>
+            <figure class="plate"><img loading="lazy" src="assets/wiring_inside.webp" width="1632" height="1088" alt="Render of the robot with its lid and circuit board removed, showing the battery, two motors, bundles of coloured wires with white plugs, and purple sensor boards around the front edge."><figcaption>Render, lid and circuit board removed</figcaption></figure>
+          </li>
+          <li class="panel" data-step="5">
+            <h3>Battery <span class="balloon" aria-hidden="true">5</span></h3>
+            <p>It slides out through the back. The thin black plate above it is a shield that keeps it away from the pins of the ESP32.</p>
+            <p class="spec">LiPo, 7.4 V, 850 mAh. About 1 to 1.5 hours of running (estimated)</p>
+          </li>
+          <li class="panel" data-step="6">
+            <h3>Motors and wheels <span class="balloon" aria-hidden="true">6</span></h3>
+            <p>One motor per wheel. Turn them at different speeds and the robot steers. An encoder on the back of each motor counts how far it has turned.</p>
+            <p class="spec">2 × N20, 12 V, 600 rpm. Wheels 34 mm</p>
+          </li>
+          <li class="panel" data-step="7" style="--part:var(--purple)">
+            <h3>Distance sensors <span class="balloon" aria-hidden="true">7</span></h3>
+            <p>Five small lasers that measure how far away the walls are. One looks ahead, two look out at 45 degrees and two look straight to the sides.</p>
+            <p class="spec">5 × VL53L0X</p>
+          </li>
+          <li class="panel" data-step="8">
+            <h3>Tub <span class="balloon" aria-hidden="true">8</span></h3>
+            <p>The bottom half of the body holds everything else. Two skids underneath, front and back, slide along the floor and stop the robot from tipping.</p>
+            <p class="spec">About 65 g of printed plastic in the whole robot</p>
+          </li>
+        </ol>
+        <div class="panel panel-all" data-step="9">
+          <h3>All of it, about 235 g</h3>
+          <p class="only-live">Pick a part to go back to it.</p>
+          <ol class="index only-live">
+            <li><button type="button" data-go="1"><b>1</b>Hatch</button></li>
+            <li><button type="button" data-go="2"><b>2</b>Lid</button></li>
+            <li><button type="button" data-go="3"><b>3</b>Circuit board</button></li>
+            <li><button type="button" data-go="4"><b>4</b>Cables</button></li>
+            <li><button type="button" data-go="5"><b>5</b>Battery</button></li>
+            <li><button type="button" data-go="6"><b>6</b>Motors and wheels</button></li>
+            <li><button type="button" data-go="7"><b>7</b>Distance sensors</button></li>
+            <li><button type="button" data-go="8"><b>8</b>Tub</button></li>
+          </ol>
+          <p class="spec">Weight is estimated from the design</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="track" id="body" data-time="12.2,15.9" aria-labelledby="body-title">
+    <div class="stage">
+      <svg class="over" data-over="body" aria-hidden="true"></svg>
+      <div class="panels">
+        <div class="panel" data-show="12.35,13.2">
+          <h2 id="body-title">The body</h2>
+          <p>Two main shells, a rear hatch, motor caps, two skids and a battery shield, all 3D printed in matte black PLA.</p>
+          <p class="spec">95.2 mm wide, 120.2 mm long</p>
+          <figure class="plate"><img loading="lazy" src="assets/exterior_top.webp" width="910" height="1050" alt="Render of the robot from above, with the green circuit board showing inside the black body."><figcaption>Render from above</figcaption></figure>
+        </div>
+        <div class="panel" data-show="13.4,14.35">
+          <h3>44.4 mm tall</h3>
+          <p>The body was drawn in Fusion, the circuit board in KiCad. All the parts are sold in Tunisia.</p>
+          <p class="spec">About 235 g in total (estimated), of which about 65 g is plastic</p>
+        </div>
+        <div class="panel" data-show="14.7,15.85">
+          <h3>Room to spin</h3>
+          <p>The robot is made for classic mazes with 18 cm cells. When it turns on the spot, its farthest corner draws a circle with a 72 mm radius. The limit is 84 mm, so it can spin inside one cell.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="track" id="brain" data-time="16.9,20.0" aria-labelledby="brain-title">
+    <div class="stage">
+      <svg class="over" data-over="brain" aria-hidden="true"></svg>
+      <div class="panels">
+        <div class="panel" data-show="16.9,18.25">
+          <h2 id="brain-title">The brain</h2>
+          <p class="only-live">The circuit board on its own. Pick a part to light it up.</p>
+          <ul class="picker" data-picker="mod" aria-label="Parts on the circuit board">
+            <li><button type="button" data-k="board" aria-pressed="false">Board</button><div class="info"><p>Two layers of copper on a 1.6 mm plate. Every part is through-hole: its legs go through the board and are soldered on the other side. An opening in the middle, hidden under the ESP32, lets the motor plugs through.</p><p class="spec">62 × 88 mm. KiCad checks: 0 errors, everything connected</p></div></li>
+            <li><button type="button" data-k="esp" aria-pressed="false">ESP32</button><div class="info"><p>The brain. This small computer reads the sensors, decides where to go and tells the motors how fast to turn.</p><p class="spec">30-pin board, runs from 5.0 V</p></div></li>
+            <li><button type="button" data-k="mpu" aria-pressed="false">MPU6050</button><div class="info"><p>The sense of balance. Its gyro measures how fast the robot is turning, and its accelerometer measures how hard it speeds up or slows down.</p><p class="spec">Talks over I2C, a two-wire link shared by several chips</p></div></li>
+            <li><button type="button" data-k="drv" aria-pressed="false">TB6612FNG</button><div class="info"><p>The motor driver. The ESP32 cannot power a motor by itself, so it sends small signals here and this chip passes on battery power to both motors.</p><p class="spec">One chip, two motors</p></div></li>
+            <li><button type="button" data-k="fuse" aria-pressed="false">Fuse</button><div class="info"><p>If something shorts and too much current flows, the thin wire inside melts and cuts the power.</p><p class="spec">2 A, fast type</p></div></li>
+            <li><button type="button" data-k="diode" aria-pressed="false">Diode</button><div class="info"><p>A one-way valve for electricity. If the battery is ever connected the wrong way round, nothing flows.</p><p class="spec">1N5822</p></div></li>
+            <li><button type="button" data-k="start" aria-pressed="false">Start button</button><div class="info"><p>Press it to tell the robot to go.</p><p class="spec">GPIO 35</p></div></li>
+          </ul>
+          <div class="pick-out only-live" aria-live="polite" data-empty=""></div>
+        </div>
+        <div class="panel" data-show="18.5,19.95">
+          <h3>Pin map</h3>
+          <p>GPIO pins are the numbered legs the ESP32 uses to talk to everything else. <span class="only-live">Pick a job to see its pins and the real copper tracks.</span></p>
+          <ul class="picker" data-picker="pin" aria-label="Jobs of the ESP32 pins">
+            <li><button type="button" data-k="left" aria-pressed="false">Left motor</button><div class="info"><p class="spec pinno">PWMA 2, AIN1 16, AIN2 4</p><p>PWMA sets the speed. AIN1 and AIN2 set the direction.</p></div></li>
+            <li><button type="button" data-k="right" aria-pressed="false">Right motor</button><div class="info"><p class="spec pinno">PWMB 19, BIN1 5, BIN2 18</p><p>PWMB sets the speed. BIN1 and BIN2 set the direction.</p></div></li>
+            <li><button type="button" data-k="stby" aria-pressed="false">Motor standby</button><div class="info"><p class="spec pinno">17</p><p>Lets the ESP32 switch the whole motor driver on or off.</p></div></li>
+            <li><button type="button" data-k="encL" aria-pressed="false">Left encoder</button><div class="info"><p class="spec pinno">A 32, B 33</p><p>Two signals that count how far the left wheel has turned, and which way.</p></div></li>
+            <li><button type="button" data-k="encR" aria-pressed="false">Right encoder</button><div class="info"><p class="spec pinno">A 25, B 26</p><p>Two signals that count how far the right wheel has turned, and which way.</p></div></li>
+            <li><button type="button" data-k="i2c" aria-pressed="false">I2C bus</button><div class="info"><p class="spec pinno">SDA 21, SCL 22</p><p>Two shared wires that connect the MPU6050 and all five distance sensors. SDA carries the data and SCL keeps the beat.</p></div></li>
+            <li><button type="button" data-k="enable" aria-pressed="false">Sensor enable</button><div class="info"><p class="spec pinno">left 90: 27, left 45: 14, front: 13, right 45: 23, right 90: 15</p><p>All five sensors start with the same address, 0x29. So the ESP32 wakes them one at a time and gives each one a new address.</p></div></li>
+            <li><button type="button" data-k="batt" aria-pressed="false">Battery level</button><div class="info"><p class="spec pinno">34</p><p>Measures how full the battery is.</p></div></li>
+            <li><button type="button" data-k="button" aria-pressed="false">Start button</button><div class="info"><p class="spec pinno">35</p><p>Reads the start button.</p></div></li>
+          </ul>
+          <div class="pick-out only-live" aria-live="polite" data-empty=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="track" id="sight" data-time="20.9,24.1" aria-labelledby="sight-title">
+    <div class="stage">
+      <svg class="over" data-over="sight" aria-hidden="true"></svg>
+      <div class="panels">
+        <div class="panel" data-show="21.0,23.15">
+          <h2 id="sight-title">How it sees</h2>
+          <p>Each sensor sends out invisible laser light and times how long it takes to bounce back. A longer trip means the wall is farther away. <span class="only-live">A wall lights up once a laser has found it.</span></p>
+          <dl class="dists">
+            <div><dt>Left 90°</dt><dd class="only-live" data-dist="L90">0 mm</dd></div>
+            <div><dt>Left 45°</dt><dd class="only-live" data-dist="L45">0 mm</dd></div>
+            <div><dt>Front</dt><dd class="only-live" data-dist="F">0 mm</dd></div>
+            <div><dt>Right 45°</dt><dd class="only-live" data-dist="R45">0 mm</dd></div>
+            <div><dt>Right 90°</dt><dd class="only-live" data-dist="R90">0 mm</dd></div>
+          </dl>
+          <p class="spec">5 × VL53L0X. <span class="only-live">Distances are calculated from the 3D model, not measured.</span></p>
+        </div>
+        <div class="panel only-live" data-show="23.4,24.05">
+          <h3>What it knows now</h3>
+          <p>After a drive of 22 cells, the lasers have found <b data-found>61</b> of the 78 walls in this small maze. The dark ones are still a mystery.</p>
+          <p>The walls it finds become a map, and the map is how a micromouse chooses its way. The maze further down has 16 by 16 cells, four times as many as this one.</p>
+        </div>
+      </div>
+      <figure class="mapbox only-live"><svg id="map" viewBox="-1 -1 82 82" role="img" aria-label="Map of the walls the robot has found so far"></svg><figcaption>Map: <b data-found>0</b> walls</figcaption></figure>
+    </div>
+  </section>
+  <section class="track" id="wiring" data-time="25.0,27.6" aria-labelledby="wiring-title">
+    <div class="stage">
+      
+      <div class="panels">
+        <div class="panel" data-show="25.05,27.55">
+          <h2 id="wiring-title">Wiring</h2>
+          <p>45 wires, tied down at 9 points. The battery wires run through a covered channel, away from the spinning encoder discs.</p>
+          <figure class="plate"><img loading="lazy" src="assets/wiring_inside.webp" width="1632" height="1088" alt="Render of the open robot with its cables, motors and plugs in place."><figcaption>Render of the wiring</figcaption></figure>
+          <ul class="picker" data-picker="cable" aria-label="Cables">
+            <li><button type="button" data-k="9" aria-pressed="false">Battery</button><div class="info"><p><strong>Battery cable</strong></p><span class="wires"><span class="w-red">red +</span><span class="w-black">black -</span></span><p class="spec">200 mm, 2 wires</p></div></li>
+            <li><button type="button" data-k="8" aria-pressed="false">Switch</button><div class="info"><p><strong>Switch cable</strong></p><p>Either way round.</p><p class="spec">90 mm, 2 wires</p></div></li>
+            <li><button type="button" data-k="7" aria-pressed="false">Converter</button><div class="info"><p><strong>Converter cable</strong></p><span class="wires"><span class="w-red">red battery in</span><span class="w-black">black ground</span><span class="w-black">black ground</span><span class="w-orange">orange 5.0 V out</span></span><p class="spec">70 mm, 4 wires</p></div></li>
+            <li><button type="button" data-k="5" aria-pressed="false">Left motor</button><div class="info"><p><strong>Left motor cable</strong></p><span class="wires"><span class="w-red">red motor +</span><span class="w-orange">orange 3.3 V</span><span class="w-yellow">yellow encoder A</span><span class="w-green">green encoder B</span><span class="w-black">black ground</span><span class="w-white">white motor -</span></span><p class="spec">110 mm, 6 wires</p></div></li>
+            <li><button type="button" data-k="6" aria-pressed="false">Right motor</button><div class="info"><p><strong>Right motor cable</strong></p><span class="wires"><span class="w-red">red motor +</span><span class="w-orange">orange 3.3 V</span><span class="w-yellow">yellow encoder A</span><span class="w-green">green encoder B</span><span class="w-black">black ground</span><span class="w-white">white motor -</span></span><p class="spec">110 mm, 6 wires</p></div></li>
+            <li><button type="button" data-k="0" aria-pressed="false">Front sensor</button><div class="info"><p><strong>Front sensor cable</strong></p><span class="wires"><span class="w-red">red 3.3 V</span><span class="w-black">black ground</span><span class="w-yellow">yellow clock</span><span class="w-green">green data</span><span class="w-white">white enable</span></span><p class="spec">70 mm, 5 wires</p></div></li>
+            <li><button type="button" data-k="1" aria-pressed="false">Left 45°</button><div class="info"><p><strong>Left 45° sensor cable</strong></p><span class="wires"><span class="w-red">red 3.3 V</span><span class="w-black">black ground</span><span class="w-yellow">yellow clock</span><span class="w-green">green data</span><span class="w-white">white enable</span></span><p class="spec">70 mm, 5 wires</p></div></li>
+            <li><button type="button" data-k="2" aria-pressed="false">Right 45°</button><div class="info"><p><strong>Right 45° sensor cable</strong></p><span class="wires"><span class="w-red">red 3.3 V</span><span class="w-black">black ground</span><span class="w-yellow">yellow clock</span><span class="w-green">green data</span><span class="w-white">white enable</span></span><p class="spec">70 mm, 5 wires</p></div></li>
+            <li><button type="button" data-k="3" aria-pressed="false">Left 90°</button><div class="info"><p><strong>Left 90° sensor cable</strong></p><span class="wires"><span class="w-red">red 3.3 V</span><span class="w-black">black ground</span><span class="w-yellow">yellow clock</span><span class="w-green">green data</span><span class="w-white">white enable</span></span><p class="spec">70 mm, 5 wires</p></div></li>
+            <li><button type="button" data-k="4" aria-pressed="false">Right 90°</button><div class="info"><p><strong>Right 90° sensor cable</strong></p><span class="wires"><span class="w-red">red 3.3 V</span><span class="w-black">black ground</span><span class="w-yellow">yellow clock</span><span class="w-green">green data</span><span class="w-white">white enable</span></span><p class="spec">70 mm, 5 wires</p></div></li>
+          </ul>
+          <div class="pick-out only-live" aria-live="polite" data-empty="<p class='spec'>Pick a cable here, or tap one on the robot</p>"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="track only-live" id="current" data-time="28.2,29.7" aria-labelledby="current-title">
+    <div class="stage">
+      <div class="panels">
+        <div class="panel" data-show="28.15,29.65">
+          <h2 id="current-title">Power</h2>
+          <p>Everything runs from one battery. These are the robot's real wires, with the current drawn as moving light.</p>
+          <ul class="flowkey">
+            <li class="k-batt"><b>Battery power</b> 7.4 V. Goes through the switch to the motors</li>
+            <li class="k-five"><b>5.0 V</b> From the converter back to the board, for the ESP32</li>
+            <li class="k-three"><b>3.3 V</b> From the ESP32 board to the sensors</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flat" id="power" aria-labelledby="power-title">
+    <div class="head"><h2 id="power-title">Follow the current</h2>
+      <p>The same path as a diagram, from the battery to the wheels. Tap any part.</p></div>
+    <div class="circuit" id="circuit"></div>
+    <div class="circuit-say"><p id="circuit-out" aria-live="polite">Two protections come first, then the switch. After it the path splits: the motors take battery power directly, and the electronics go through the converter.</p>
+      <div class="controls only-js"><button type="button" class="btn" id="sw" aria-pressed="true">Switch off</button><button type="button" class="btn" id="flip" aria-pressed="false">Turn the battery round</button></div></div>
+    <p class="spec">Estimated run time: 1 to 1.5 hours</p>
+    <ol class="only-nojs path-list"><li>Battery: 7.4 V, 8.4 V when full</li><li>Fuse: 2 A, fast</li><li>Diode: 1N5822</li><li>Switch</li><li>Motor driver, then both motors</li><li>MP1584 converter, 5.0 V, then the ESP32, which gives 3.3 V to the sensors</li></ol>
+  </section>
+
+  <section class="flat" id="physics" aria-labelledby="physics-title">
+    <div class="head"><h2 id="physics-title">The physics</h2>
+      <p>The robot is not built yet, so these numbers are simulated. Move the sliders and it drives a 90 cm straight again.</p></div>
+    <div class="lab only-js">
+      <div class="sliders">
+        <label class="slider" for="p-v"><span>Battery voltage</span><output id="p-v-o" for="p-v">7.4 V</output><input type="range" id="p-v" min="6.6" max="8.4" step="0.1" value="7.4"></label>
+        <label class="slider" for="p-mu"><span>Tyre grip</span><output id="p-mu-o" for="p-mu">0.7 </output><input type="range" id="p-mu" min="0.4" max="1.0" step="0.05" value="0.7"></label>
+        <label class="slider" for="p-t"><span>Target speed</span><output id="p-t-o" for="p-t">0.8 m/s</output><input type="range" id="p-t" min="0.1" max="0.8" step="0.01" value="0.8"></label>
+        <button type="button" class="btn" id="p-go">Drive again</button>
+      </div>
+      <figure class="chart"><div id="p-chart"></div><figcaption class="spec">Speed over 90 cm, from the centre of one cell to the centre of the fifth cell after it. Simulated.</figcaption></figure>
+      <div class="corner"><div id="p-corner"></div><p id="p-corner-say" aria-live="polite"></p></div>
+      <dl class="reads">
+        <div><dt>Highest speed</dt><dd id="r-top"></dd></div>
+        <div><dt>Time for 90 cm</dt><dd id="r-time"></dd></div>
+        <div><dt>Limit when setting off</dt><dd id="r-lim"></dd></div>
+      </dl>
+    </div>
+    <h3 class="sub">At 7.4 V, with a tyre grip of 0.7</h3>
+    <p class="spec">Simulated. The grip is assumed. 1 newton (N) is about the weight of 100 g</p>
+    <div class="facts">
+      <article><svg class="fig" viewBox="0 0 320 120" role="img" aria-label="Two bars to scale: 235 grams and 550 grams"><path d="M10 34H138" class="bar"/><path d="M10 84H310" class="bar hot"/><text x="10" y="16">235 g, real weight</text><text x="10" y="66">550 g, how it feels to the motors</text></svg>
+        <h4>It feels heavier than it is</h4><p>The rotors inside the motors spin 50 times faster than the wheels. Getting them up to speed takes effort too, so the robot accelerates as if it weighed 550 g.</p></article>
+      <article><svg class="fig" viewBox="0 0 320 120" role="img" aria-label="Side view of the robot leaning back on its rear skid"><path d="M40 96H290" class="thin"/><path d="M70 78 L78 44 H214 L250 60 V84 H70Z" class="body"/><circle cx="158" cy="77" r="19" class="body"/><path d="M92 84v10" class="hot2"/><path d="M92 40V12M87 19l5-8 5 8" class="arrow" transform="rotate(180 92 26)"/><text x="104" y="24">0.7 N on the rear skid</text><path d="M262 70h36M291 65l8 5-8 5" class="arrow"/></svg>
+        <h4>It leans back when it launches</h4><p>Accelerating hard moves about 0.7 N of its 2.3 N weight onto the rear skid. The wheels press down less, which costs a third of the tyre grip.</p></article>
+      <article><svg class="fig" viewBox="0 0 320 120" role="img" aria-label="To scale: 20 millimetres travelled during one sensor reading and 45 millimetres to stop"><path d="M20 60H108" class="bar" style="stroke:var(--purple)"/><path d="M108 60H306" class="bar hot"/><text x="20" y="42">20 mm</text><text x="116" y="42">45 mm to stop</text><text x="20" y="92" style="fill:var(--purple)">one reading, 33 ms</text></svg>
+        <h4>It needs room to stop</h4><p>From 0.6 m/s it takes about 45 mm to stop. It also travels another 20 mm during a single sensor reading, before it can even know there is a wall.</p></article>
+      <article><svg class="fig drift" viewBox="0 0 320 120" role="img" aria-label="Without the gyro the path bends 7 degrees away from the straight line"><path d="M14 40H310" class="thin dashed"/><path id="drift-path" d="M14 40Q160 40 310 76" class="arrow"/><text x="14" y="24">straight ahead</text><text x="14" y="104" id="drift-say">gyro off: about 7° per metre</text></svg>
+        <h4>It drifts without a gyro</h4><p>If one wheel is only 0.34 mm bigger than the other, the robot turns about 7 degrees for every metre. The gyro notices and corrects it.</p><button type="button" class="btn only-js" id="gyro" aria-pressed="false">Turn the gyro on</button></article>
+    </div>
+    <p class="also">Top speed is about 0.61 m/s, more than 3 cells every second. It reaches 90% of that in 0.2 s and 7 cm. Turning 90 degrees on the spot takes about 0.25 s.</p>
+  </section>
+
+  <section class="flat" id="maze" aria-labelledby="maze-title">
+    <div class="maze-side">
+      <h2 id="maze-title">Solving a maze</h2>
+      <p>The method is called flood fill. Imagine pouring water into the centre of the maze: the number in each cell is how many steps the water needs to reach it. The mouse always walks to a lower number. When it finds a new wall, the numbers change.</p>
+      <p>After reaching the centre it keeps looking until no quicker route can be left. Turning takes time, so the quickest route is not always the shortest.</p>
+      <div class="controls only-js">
+        <button type="button" class="btn main" id="m-run">Run</button>
+        <button type="button" class="btn" id="m-step">Step</button>
+        <button type="button" class="btn" id="m-new">New maze</button>
+      </div>
+      <label class="slider only-js" for="m-speed"><span>Speed</span><output id="m-speed-o" for="m-speed">12 cells per second</output><input type="range" id="m-speed" min="2" max="60" step="1" value="12"></label>
+      <p id="m-say" class="say only-js" aria-live="polite"></p>
+      <p class="spec">A demonstration of the algorithm, not a recording of the robot</p>
+    </div>
+    <div class="maze-board only-js"><canvas id="m-canvas" role="img" aria-label="A 16 by 16 maze seen from above, with the mouse starting in the bottom left corner and the goal in the centre"></canvas></div>
+  </section>
+
+  <section class="track" id="cost" data-time="31.3,36.1" aria-labelledby="cost-title">
+    <div class="stage"><div class="panels"><div class="panel" data-show="31.2,36.2">
+    <div class="head"><h2 id="cost-title">Parts and cost</h2>
+      <p class="total">about <b id="total">293</b> DT</p>
+      <p>Tunisian shop prices in dinars (DT), December 2026. Tap a part to see it in a shop.</p></div>
+    <table><thead><tr><th scope="col">Part</th><th scope="col">Quantity</th><th scope="col">Total (DT)</th></tr></thead>
+      <tbody><tr data-price="76"><th scope="row"><a href="https://little-son.tn/accueil/1108-micro-moteur-reducteur-n20-12v-600rpm-avec-encodeur-et-cable.html" target="_blank" rel="noopener" title="Buy at Little Son" aria-label="N20 motor with encoder, buy at Little Son (opens in a new tab)">N20 motor with encoder</a></th><td>2</td><td>76</td></tr><tr data-price="6"><th scope="row"><a href="https://little-son.tn/accueil/557-roue-34mm-pour-moteur-n20.html" target="_blank" rel="noopener" title="Buy at Little Son" aria-label="34 mm wheel, buy at Little Son (opens in a new tab)">34 mm wheel</a></th><td>2</td><td>6</td></tr><tr data-price="30"><th scope="row"><a href="https://little-son.tn/accueil/302-carte-de-developpement-esp32-wroom-32-wifi-bluetooth-dual-core-cp2102.html" target="_blank" rel="noopener" title="Buy at Little Son" aria-label="ESP32, buy at Little Son (opens in a new tab)">ESP32</a></th><td>1</td><td>30</td></tr><tr data-price="9.5"><th scope="row"><a href="https://2btrading.tn/accueil/7455-moteur-driver-tb6612fng.html" target="_blank" rel="noopener" title="Buy at 2B Trading" aria-label="TB6612FNG, buy at 2B Trading (opens in a new tab)">TB6612FNG</a></th><td>1</td><td>9.5</td></tr><tr data-price="9"><th scope="row"><a href="https://2btrading.tn/accueil/1774-mpu6050-mpu-6050-gy-521-module-3-axes-gyro-3-axes-accelerometer.html" target="_blank" rel="noopener" title="Buy at 2B Trading" aria-label="MPU6050, buy at 2B Trading (opens in a new tab)">MPU6050</a></th><td>1</td><td>9</td></tr><tr data-price="95"><th scope="row"><a href="https://little-son.tn/accueil/1121-gy-530-vl53l0x-v2-module-telemetre-laser-temps-de-vol-i2c.html" target="_blank" rel="noopener" title="Buy at Little Son" aria-label="VL53L0X, buy at Little Son (opens in a new tab)">VL53L0X</a></th><td>5</td><td>95</td></tr><tr data-price="6"><th scope="row"><a href="https://2btrading.tn/accueil/4315-mp1584-mini-adjustable-dc-dc-step-down-module-24v-to-12v-9v-5v-3v-.html" target="_blank" rel="noopener" title="Buy at 2B Trading" aria-label="MP1584, buy at 2B Trading (opens in a new tab)">MP1584</a></th><td>1</td><td>6</td></tr><tr data-price="39"><th scope="row"><a href="https://cothings.net/products/batterie-lipo-2s-7-4v-850mah-25c" target="_blank" rel="noopener" title="Buy at CoThings" aria-label="LiPo battery, buy at CoThings (opens in a new tab)">LiPo battery</a></th><td>1</td><td>39</td></tr><tr data-price="22"><th scope="row"><a href="https://www.celectronix.com/ensembles-c-bles/651-connecteur-5p-30cm-set.html" target="_blank" rel="noopener" title="Buy at Celectronix" aria-label="Cables and connectors, buy at Celectronix (opens in a new tab)">Cables and connectors</a></th><td>set</td><td>about 22</td></tr></tbody>
+      <tfoot><tr><th scope="row">Total</th><td></td><td>about 293</td></tr></tfoot></table>
+    <p class="spec">Not included: making the PCB, filament, and small parts such as screws, fuse, diode and resistors</p>
+    </div></div></div>
+  </section>
+
+  <section class="closing" id="closing" data-time="37,40.8" aria-labelledby="closing-title">
+    <div class="stage">
+      <div class="close-view" data-view="close" tabindex="0" role="group" aria-label="The finished robot. Turn it with the left and right arrow keys."></div>
+      <figure class="plate"><img loading="lazy" src="assets/exterior_front.webp" width="1536" height="1024" alt="Render of the assembled robot, matte black, seen from the front."><figcaption>Render of the assembled robot</figcaption></figure>
+      <h2 id="closing-title"><span data-in="36.9">Designed.</span> <span data-in="40.0">Next step: building it.</span></h2>
+      <div class="close-text" data-view="closeText" data-in="40.3">
+        <p>Micromouse, a maze-solving robot by <strong>Abdelwadoud Ben Kridis</strong>, Tunisia.</p>
+        <p class="only-live spec">Drag the robot to turn it</p>
+        <p><a href="#top">Back to the start</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
